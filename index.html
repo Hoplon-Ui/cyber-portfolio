@@ -1,0 +1,784 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>Hoplon</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/extra.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="purple" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#breaking-in-and-locking-down" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="Hoplon" class="md-header__button md-logo" aria-label="Hoplon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hoplon
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Breaking In and Locking Down
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="purple" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="Hoplon" class="md-nav__button md-logo" aria-label="Hoplon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Hoplon
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Breaking In and Locking Down
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Breaking In and Locking Down
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-lab-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Lab Infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-attack-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Attack Simulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Attack Simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#red-team-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red Team Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blue-team-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blue Team Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mitigation-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigation Strategies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fail2ban-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fail2ban Deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-lab-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Lab Infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-attack-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Attack Simulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Attack Simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#red-team-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red Team Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blue-team-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blue Team Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mitigation-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigation Strategies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-fail2ban-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fail2ban Deployment
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="breaking-in-and-locking-down">Breaking In and Locking Down</h1>
+<p><strong>Advanced Brute Force Exploitation and Fail2ban Mitigation</strong></p>
+<p><strong>Objective:</strong> To design an isolated virtualized environment to perform penetration testing on a vulnerable web application, followed by a comprehensive defensive analysis and remediation implementation.</p>
+<h2 id="project-overview">Project Overview</h2>
+<p>This report explores web application security through practical, hands-on simulations within an isolated lab environment. The primary objective of this project is to test the vulnerability of a web application against a <strong>Brute Force attack</strong>, illustrating how automated credential testing can be leveraged to compromise a login page and bypass standard authentication mechanisms, such as Anti-CSRF tokens. </p>
+<p>Beyond demonstrating the offensive execution of the attack (Red Team), the report heavily focuses on the subsequent defensive analysis (Blue Team) and the <strong>implementation of robust security systems</strong>. A comprehensive breakdown is provided to understand the intrusion through server logs, followed by actionable remediation strategies-such as architectural changes, account lockout policies, and network-level blocking-designed to permanently mitigate the vulnerability and secure the infrastructure.</p>
+<h2 id="1-lab-infrastructure">1. Lab Infrastructure</h2>
+<p>The testing infrastructure was provisioned using Oracle VirtualBox to establish a secure, isolated laboratory environment. To ensure that the virtualized assets could communicate securely without exposing or interfering with the underlying host network, a dedicated NAT (Network Address Translation) architecture was implemented. This configuration successfully translates internal private IP addresses, allowing outbound internet access while keeping the internal engagement network strictly segmented and hidden from external view.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Team</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Operating System</th>
+<th style="text-align: left;">Network</th>
+<th style="text-align: left;">IP Address</th>
+<th style="text-align: left;">Target Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">🔴 <strong>Red Team</strong></td>
+<td style="text-align: left;"><em>Attacker</em></td>
+<td style="text-align: left;">Kali Linux (Version "2025.4")</td>
+<td style="text-align: left;">NAT Network</td>
+<td style="text-align: left;"><code>10.0.2.15</code></td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">🔵 <strong>Blue Team</strong></td>
+<td style="text-align: left;"><em>Target</em></td>
+<td style="text-align: left;">Ubuntu Server (24.04.4 LTS)</td>
+<td style="text-align: left;">NAT Network</td>
+<td style="text-align: left;"><code>10.0.2.3</code></td>
+<td style="text-align: left;"><strong>DVWA</strong> (deployed via Docker)</td>
+</tr>
+</tbody>
+</table>
+<p>To replicate a modern web application deployment, the target service was containerized. Docker was installed on the Ubuntu Server host, and the Damn Vulnerable Web App (DVWA) container was deployed and explicitly bound to port 80:</p>
+<div class="ubuntu highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>docker.io<span class="w"> </span>-y
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span>--name<span class="w"> </span>dvwa<span class="w"> </span>vulnerables/web-dvwa
+</code></pre></div>
+<p>Final environmental validation was conducted to confirm the network topology; successful ICMP echo requests and HTTP connection tests confirmed proper bi-directional routing between the Kali Linux attack system and the DVWA target server.</p>
+<h2 id="2-attack-simulation">2. Attack Simulation</h2>
+<h3 id="red-team-execution">Red Team Execution</h3>
+<p>The first phase of the engagement focused on Red Team operations, specifically aiming to gain unauthorized access via a brute force attack. Initial footprinting and reconnaissance were conducted using Nmap to identify open ports and running services.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Command</label><label for="__tabbed_1_2">Output</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="kali highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">kali@kali:~$ </span>nmap<span class="w"> </span>-sV<span class="w"> </span>-sC<span class="w"> </span><span class="m">10</span>.0.2.3
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Starting Nmap 7.95 ( [https://nmap.org](https://nmap.org/) ) at 2026-03-07 10:57 EST
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Nmap scan report for 10.0.2.3
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Host is up (0.00015s latency).
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Not shown: 999 closed tcp ports (reset)
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>PORT   STATE SERVICE VERSION
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>80/tcp open  http    Apache httpd 2.4.25 ((Debian))
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>| http-cookie-flags:
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>|   /:
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>|     PHPSESSID:
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>|_      httponly flag not set
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>| http-title: Login :: Damn Vulnerable Web Application (DVWA) v1.10 *Develop...
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>|*Requested resource was login.php
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>| http-robots.txt: 1 disallowed entry
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>|*/
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>|_http-server-header: Apache/2.4.25 (Debian)
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>MAC Address: 08:00:27:93:D1:7B (PCS Systemtechnik/Oracle VirtualBox virtual NIC)
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>Nmap done: 1 IP address (1 host up) scanned in 19.61 seconds
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>By executing the command nmap, the scan revealed an open HTTP port (80) running Apache httpd version 2.4.25 (Debian). Identifying this specific Apache version served as a critical reconnaissance step, as it allowed for targeted research into known vulnerabilities.</p>
+<p>For this experiment, the objective was to perform a brute-force attack against the login form located at the  <code>/vulnerabilities/brute/</code> endpoint. Before launching an automated attack, a preliminary analysis of the application's source code was conducted to understand the underlying authentication mechanism and identify any implemented defensive controls.    </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">&quot;#&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;POST&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Username:<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;username&quot;</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Password:<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;password&quot;</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">&quot;off&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;password&quot;</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;Login&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;Login&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;hidden&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;user_token&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;5208856de7af3784af1d449162fdbf90&quot;</span><span class="p">&gt;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Analysis of the HTML form revealed the presence of an Anti-CSRF token (<code>user_token</code>), implemented as a hidden input field. This security measure dynamically generates a unique token for each session state, actively preventing standard automated credential stuffing. To bypass this mechanism, Burp Suite was utilized to intercept the initial authentication request and route it to the Intruder module, allowing for advanced attack configuration.</p>
+<p><a href="#burp-screenshot_1">
+  <img src="assets/p_poc_1_def.png" alt="Click to enlarge Burp Suite screenshot" style="border-radius: 15px; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+</a></p>
+<p><a href="#_" class="lightbox" id="burp-screenshot_1">
+  <span class="close-btn">&times;</span>
+  <img src="assets/p_poc_1_def.png" alt="Full size Burp Suite screenshot">
+</a></p>
+<p>To successfully automate the brute-force attack, the dynamic Anti-CSRF token must be fetched and updated for every single login attempt. This was achieved by configuring a Macro within Burp Suite's Project Options. The macro is engineered to send a preliminary GET request to the target page, effectively extracting the fresh <code>user_token</code> value from the HTTP response immediately before the Intruder executes the payload injection.</p>
+<p><a href="#burp-screenshot_2">
+  <img src="assets/p_poc_2_def.png" alt="Click to enlarge Burp Suite screenshot" style="border-radius: 15px; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+</a></p>
+<p><a href="#_" class="lightbox" id="burp-screenshot_2">
+  <span class="close-btn">&times;</span>
+  <img src="assets/p_poc_2_def.png" alt="Full size Burp Suite macro screenshot">
+</a></p>
+<p>Within the macro's configuration, a custom parameter definition is required to accurately parse the server's HTTP response. The user_token parameter is explicitly configured to target the hidden HTML input field, allowing Burp Suite to automatically isolate and extract the newly generated token value from the pre-flight request.</p>
+<p><a href="#burp-screenshot_3">
+  <img src="assets/p_poc_3_def.png" alt="Click to enlarge Burp Suite screenshot" class="thumbnail-screenshot-standard">
+</a></p>
+<p><a href="#_" class="lightbox" id="burp-screenshot_3">
+  <span class="close-btn">&times;</span>
+  <img src="assets/p_poc_3_def.png" alt="Full size Burp Suite macro screenshot">
+</a></p>
+<p>Once the token extraction mechanism is configured, a Session Handling Rule is implemented to operationalize the macro. This rule instructs Burp Suite to execute the macro prior to each payload injection and dynamically updates the user_token parameter within the active request. To prevent interference with standard proxy traffic, the scope of this rule is strictly confined to the Intruder module.</p>
+<p><a href="#burp-screenshot_4">
+  <img src="assets/p_poc_4_def.png" alt="Click to enlarge Burp Suite screenshot" style="border-radius: 15px; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+</a></p>
+<p><a href="#_" class="lightbox" id="burp-screenshot_4">
+  <span class="close-btn">&times;</span>
+  <img src="assets/p_poc_4_def.png" alt="Full size Burp Suite macro screenshot">
+</a></p>
+<p>In the Intruder's Positions tab, the attack type was set to Sniper. A critical configuration requirement for successfully bypassing Anti-CSRF tokens is the adjustment of the Resource Pool. The maximum concurrent requests were strictly limited to 1. Executing parallel requests would cause the server to issue overlapping tokens, leading to race conditions and token mismatches that would instantly invalidate the attack process.</p>
+<p><a href="#burp-screenshot_5">
+  <img src="assets/p_poc_5_def.png" alt="Click to enlarge Burp Suite screenshot" style="border-radius: 15px; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+</a></p>
+<p><a href="#_" class="lightbox" id="burp-screenshot_5">
+  <span class="close-btn">&times;</span>
+  <img src="assets/p_poc_5_def.png" alt="Full size Burp Suite macro screenshot">
+</a></p>
+<p>The Payloads tab was configured to utilize a "Simple list" payload type. A custom dictionary containing potential passwords was loaded into the payload options. This list serves as the input for the Sniper attack, sequentially injecting each string into the marked password position during the execution.</p>
+<p><a href="#burp-screenshot_6">
+  <img src="assets/p_poc_6_def.png" alt="Click to enlarge Burp Suite screenshot" class="thumbnail-screenshot-standard">
+</a></p>
+<p><a href="#_" class="lightbox" id="burp-screenshot_6">
+  <span class="close-btn">&times;</span>
+  <img src="assets/p_poc_6_def.png" alt="Full size Burp Suite macro screenshot">
+</a></p>
+<p>Upon executing the attack, the Intruder results table clearly indicates the successful compromise of the target account. While failed authentication attempts resulted in standard HTTP 200 responses with identical content lengths (4790 bytes), the payload containing the valid password (<code>password</code>) generated a distinct response length (4828 bytes). This clear anomaly in the response length confirms the successful login and the complete bypass of the Anti-CSRF defense.</p>
+<p><a href="#burp-screenshot_7">
+  <img src="assets/p_poc_7_def.png" alt="Click to enlarge Burp Suite screenshot" style="border-radius: 15px; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+</a></p>
+<p><a href="#_" class="lightbox" id="burp-screenshot_7">
+  <span class="close-btn">&times;</span>
+  <img src="assets/p_poc_7_def.png" alt="Full size Burp Suite macro screenshot">
+</a></p>
+<h3 id="blue-team-analysis">Blue Team Analysis</h3>
+<p>Following the Red Team's execution, the Blue Team analyzed the Apache access logs directly from the DVWA Docker container to detect and understand the intrusion. To retrieve the most recent events, the native Docker logging mechanism was utilized:</p>
+<div class="ubuntu highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="w"> </span><span class="m">100</span><span class="w"> </span>dvwa
+</code></pre></div>
+<p>The log extraction revealed a clear pattern indicative of an automated brute-force attack successfully bypassing the Anti-CSRF mechanisms.</p>
+<p><strong>Key Findings from Log Analysis:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="err">10</span>.<span class="err">0</span>.<span class="err">2</span>.<span class="err">15</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">[08/</span><span class="nb">Mar</span><span class="sx">/2026</span>:11:14:03<span class="w"> </span>+0000]<span class="w"> </span><span class="s2">&quot;GET /login.php HTTP/1.1&quot;</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">1049</span><span class="w"> </span><span class="s2">&quot;-&quot;</span><span class="w"> </span>...
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="err">10</span>.<span class="err">0</span>.<span class="err">2</span>.<span class="err">15</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">[08/</span><span class="nb">Mar</span><span class="sx">/2026</span>:11:14:03<span class="w"> </span>+0000]<span class="w"> </span><span class="s2">&quot;GET /vulnerabilities/brute/?username=admin&amp;password=try&amp;Login=Login&amp;user_token=9fcaa8... HTTP/1.1&quot;</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">1860</span><span class="w"> </span>...
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="err">10</span>.<span class="err">0</span>.<span class="err">2</span>.<span class="err">15</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">[08/</span><span class="nb">Mar</span><span class="sx">/2026</span>:11:14:06<span class="w"> </span>+0000]<span class="w"> </span><span class="s2">&quot;GET /login.php HTTP/1.1&quot;</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">1049</span><span class="w"> </span><span class="s2">&quot;-&quot;</span><span class="w"> </span>...
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="err">10</span>.<span class="err">0</span>.<span class="err">2</span>.<span class="err">15</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">[08/</span><span class="nb">Mar</span><span class="sx">/2026</span>:11:14:06<span class="w"> </span>+0000]<span class="w"> </span><span class="s2">&quot;GET /vulnerabilities/brute/?username=admin&amp;password=letmein&amp;Login=Login&amp;user_token=559c8... HTTP/1.1&quot;</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">1861</span><span class="w"> </span>...
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="err">10</span>.<span class="err">0</span>.<span class="err">2</span>.<span class="err">15</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">[08/</span><span class="nb">Mar</span><span class="sx">/2026</span>:11:14:08<span class="w"> </span>+0000]<span class="w"> </span><span class="s2">&quot;GET /vulnerabilities/brute/?username=admin&amp;password=12345&amp;Login=Login&amp;user_token=d3524... HTTP/1.1&quot;</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">1858</span><span class="w"> </span>...
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="err">10</span>.<span class="err">0</span>.<span class="err">2</span>.<span class="err">15</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">[08/</span><span class="nb">Mar</span><span class="sx">/2026</span>:11:14:11<span class="w"> </span>+0000]<span class="w"> </span><span class="s2">&quot;GET /vulnerabilities/brute/?username=admin&amp;password=password&amp;Login=Login&amp;user_token=1bce7... HTTP/1.1&quot;</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">1876</span><span class="w"> </span>...
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="err">10</span>.<span class="err">0</span>.<span class="err">2</span>.<span class="err">15</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">-</span><span class="w"> </span><span class="err">[08/</span><span class="nb">Mar</span><span class="sx">/2026</span>:11:14:12<span class="w"> </span>+0000]<span class="w"> </span><span class="s2">&quot;GET /vulnerabilities/brute/?username=admin&amp;password=qwerty&amp;Login=Login&amp;user_token=0530c... HTTP/1.1&quot;</span><span class="w"> </span><span class="m">200</span><span class="w"> </span><span class="m">1860</span><span class="w"> </span>...
+</code></pre></div>
+<p><strong>Automated Request Pattern</strong>: The logs show the attacker's IP (10.0.2.15) executing rapid, sequential requests. The strict alternation between GET /login.php and GET /vulnerabilities/brute/ confirms the use of an automated tool utilizing a macro to fetch a valid user_token prior to payload injection.</p>
+<p><strong>Cleartext Data Exposure (CWE-598)</strong>: A critical architectural flaw is the application's reliance on the HTTP GET method for the authentication endpoint. As a result, highly sensitive data-specifically the targeted username (admin) and the entire dictionary of attempted passwords-was recorded in cleartext directly within the server logs.</p>
+<p><strong>Confirmation of Compromise</strong>: By analyzing the HTTP response lengths, the Blue Team can definitively identify the compromised credential. While failed attempts returned an average response size of ~1860 bytes, the request containing password=password generated an anomalous response size of 1876 bytes. This validates that the attacker successfully bypassed the token restriction and breached the admin account.</p>
+<h3 id="mitigation-strategies">Mitigation Strategies</h3>
+<p>To effectively secure the authentication endpoint against automated brute-force attacks and prevent the exposure of sensitive credentials, the following mitigation strategies must be implemented:</p>
+<p><strong>1. Transition to HTTP POST Method (Fix for CWE-598)</strong>
+The most critical architectural fix is to migrate the authentication form from using the HTTP <code>GET</code> method to the HTTP <code>POST</code> method. Unlike <code>GET</code>, which appends parameters to the URL string, the <code>POST</code> method encapsulates sensitive data (like usernames and passwords) within the body of the HTTP request. This immediately prevents credentials from being logged in cleartext by web servers, proxies, or stored in user browser histories.</p>
+<p><strong>2. Implementation of Account Lockout Policies</strong>
+While Anti-CSRF tokens successfully prevent Cross-Site Request Forgery, they are not designed to stop credential stuffing or brute-force attacks. The application must enforce strict account lockout mechanisms. For example, temporarily locking an account or progressively increasing the time delay between login attempts after a threshold of 3 to 5 failed logins. </p>
+<p><strong>3. Network-Level Blocking (Fail2ban)</strong>
+To complement application-level defenses, implementing an Intrusion Prevention System (IPS) like <strong>Fail2ban</strong> provides robust defense-in-depth. Fail2ban dynamically monitors server authentication logs (e.g., <code>/var/log/apache2/access.log</code> or specific application logs) for repeated failed login patterns. Once a predefined threshold is breached by a specific IP address, Fail2ban automatically updates the system's firewall rules (e.g., iptables) to drop all network traffic from the attacker's IP, effectively neutralizing automated tools like Burp Suite Intruder at the network layer before they reach the web application.</p>
+<p><strong>4. Implementation of a Robust CAPTCHA</strong>
+Integrating a robust, behavior-based CAPTCHA on the login page will further hinder automated attacks. A CAPTCHA validates human interaction without relying solely on tokens, rendering automated macro-based fetching ineffective for continuous payload injection.</p>
+<h2 id="3-fail2ban-deployment">3. Fail2ban Deployment</h2>
+<p>Among the mitigation strategies discussed previously, we opted to implement Fail2ban to establish an active network defense layer. This automated intrusion prevention system will monitor the Docker container's authentication logs to dynamically block IP addresses exhibiting malicious behavior, such as brute-force attacks.</p>
+<div class="ubuntu highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>fail2ban<span class="w"> </span>-y
+</code></pre></div>
+<p>To enable Fail2ban to accurately identify brute-force attempts targeting the application, it is necessary to configure a custom filter.</p>
+<div class="ubuntu highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/fail2ban/filter.d/dvwa-brute.conf
+</code></pre></div>
+<p>The filter configuration utilizes the <code>failregex</code> parameter to define a specific regular expression pattern. The string <code>^.*"log":"&lt;HOST&gt; - - .GET /vulnerabilities/brute/.</code> instructs Fail2ban to match log entries where an HTTP GET request is made to the vulnerable login endpoint. The special <code>&lt;HOST&gt;</code> tag dynamically extracts the attacker's IP address from the log, which is essential for applying subsequent firewall blocks.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">[Definition]</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">failregex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">^.*</span><span class="s2">&quot;log&quot;</span><span class="err">:</span><span class="s2">&quot;&lt;HOST&gt; - - .GET /vulnerabilities/brute/.</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="s2">ignoreregex =</span>
+</code></pre></div>
+<p>Since the target environment is a headless server distribution without a graphical user interface or standard copy-paste functionality, locating and inserting the complex Docker log path manually is highly prone to errors. To bypass this, we escalate to root privileges (<code>sudo su</code>) to bypass directory restrictions and use a wildcard search to locate the specific JSON log file. The output is then redirected into a temporary text file (<code>path.txt</code>), allowing us to easily read and insert the exact path into the Fail2ban configuration file without manual typing.</p>
+<div class="ubuntu highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>su
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="gp">root@Ubuntu:/home/vboxuser# </span>ls<span class="w"> </span>/var/lib/docker/containers/*/*-json.log<span class="w"> </span>&gt;<span class="w"> </span>path.txt
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="gp">root@Ubuntu:/home/vboxuser# </span>nano<span class="w"> </span>/etc/fail2ban/jail.local
+</code></pre></div>
+<p>The <code>jail.local</code> file defines the strict rules of engagement for this defensive measure:</p>
+<ul>
+<li><strong>enabled</strong>: Activates the specific jail.</li>
+<li><strong>port</strong>: Specifies the network ports (HTTP and HTTPS) to which the firewall ban will apply.</li>
+<li><strong>filter</strong>: Links the jail to the custom <code>dvwa-brute</code> filter defined earlier.</li>
+<li><strong>logpath</strong>: Defines the absolute path to the Docker container's JSON log file that Fail2ban will monitor.</li>
+<li><strong>maxretry</strong>: Sets the maximum number of failed authentication attempts (5) allowed before triggering a ban.</li>
+<li><strong>findtime</strong>: Defines the time window (86,400 seconds, or 24 hours) during which the failed attempts must occur. A large window mitigates potential timezone mismatches between the host and the isolated Docker container.</li>
+<li><strong>bantime</strong>: Specifies the duration of the network-level ban applied to the malicious IP address (3,600 seconds, or 1 hour).</li>
+<li><strong>backend</strong>: The <code>polling</code> mechanism forces Fail2ban to actively and periodically check the file for modifications. This is crucial for containerized environments, as Docker logs may not trigger standard operating system file modification events.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">[dvwa-brute]</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">http,https</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="n">filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">dvwa-brute</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">logpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/var/lib/docker/containers/&lt;CONTAINER_ID&gt;/&lt;CONTAINER_ID&gt;-json.log&quot;</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">maxretry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">findtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">86400</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">bantime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3600</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">polling</span>
+</code></pre></div>
+<p>After restarting the Fail2ban service to apply the new configurations, we simulated a live attack by executing a series of failed login attempts against the target application. As expected, upon reaching the strict threshold of 5 failed logins (<code>maxretry = 5</code>), Fail2ban actively severed our connection. Executing the status command afterward confirmed the successful defensive action. The output clearly demonstrates that the system detected the anomalous behavior and immediately enforced a network-level ban, explicitly isolating the attacker's IP address (<code>10.0.2.15</code>) within the 'Banned IP list'. This validates that the threat has been effectively neutralized at the network layer before it could further impact the application.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Command</label><label for="__tabbed_2_2">Output</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="ubuntu highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>fail2ban
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="gp">vboxuser@Ubuntu:~$ </span>sudo<span class="w"> </span>fail2ban-client<span class="w"> </span>status<span class="w"> </span>dvwa-brute
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Status for the jail: dvwa-brute
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>|- Filter
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>|  |- Currently failed: 1
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>|  |- Total failed:     28
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>|  `- File list:        /var/lib/docker/containers/f147...b7f/f147...b7f-json.log
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>`- Actions
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>|- Currently banned: 1
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>|- Total banned:     1
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>`- Banned IP list:   10.0.2.15
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>This engagement successfully demonstrated the critical need for a defense-in-depth architecture. While application-layer vulnerabilities and architectural flaws allowed for initial credential compromise, the subsequent implementation of active network-layer controls (Fail2ban) established an automated, resilient barrier against future automated intrusion attempts.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.code.annotate", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
