@@ -1,0 +1,66 @@
+.highlight .gp {
+    color: #268bd2 !important;
+    font-weight: bold;
+}
+
+.ubuntu .gp {
+    color: #8ae234 !important; 
+    font-weight: bold;
+}
+
+
+
+/* Lightbox Styles for MkDocs */
+.lightbox { display: none; position: fixed; z-index: 999; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); text-align: center; }
+.lightbox img { max-width: 90%; max-height: 90%; margin-top: 2%; border-radius: 15px; }
+.lightbox:target { display: block; }
+.close-btn { color: white; position: absolute; top: 20px; right: 40px; font-size: 40px; text-decoration: none; font-weight: bold; cursor: pointer; }
+
+
+/* Standardize Screenshot Thumbnails */
+.thumbnail-screenshot-standard {
+  width: 500px; /* Force standard thumbnail width */
+  max-width: 100%; /* Ensure it still scales down on mobile if needed */
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: block; 
+  margin: 0 auto;
+}
+
+
+.md-typeset .highlight, 
+.md-typeset .highlight > pre {
+    border-radius: 15px !important;
+    overflow: hidden !important;
+}
+
+
+
+/* 1. Round ALL code blocks by default */
+.md-typeset .highlight, 
+.md-typeset .highlight > pre {
+    border-radius: 15px !important;
+    overflow: hidden !important;
+}
+
+/* 2. BUT if a code block is INSIDE a tab, make its top corners straight so it connects to the tabs */
+.md-typeset .tabbed-block .highlight,
+.md-typeset .tabbed-block .highlight > pre {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+
+/* 3. Round the top corners of the dark background behind the tabs */
+.md-typeset .tabbed-labels {
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+    overflow: hidden !important;
+}
+
+/* 4. Make sure the clickable labels themselves respect the curve */
+.md-typeset .tabbed-labels > label:first-child {
+    border-top-left-radius: 15px !important;
+}
+.md-typeset .tabbed-labels > label:last-child {
+    border-top-right-radius: 15px !important;
+}
